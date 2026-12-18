@@ -992,6 +992,12 @@ document.getElementById('inquiryForm').addEventListener('submit', function(e) {
   const status = document.getElementById('formStatus');
   const fd = new FormData(form);
   if (fd.get('bot-field')) return; 
+  if (!fd.get('h-captcha-response')) {
+  status.style.display = 'block';
+  status.style.color = '#f87171';
+  status.textContent = 'Please tick the captcha box before sending.';
+  return;
+}
 
   const d = {
     access_key: "686f87c6-65af-4fff-ab5b-ab6794748047",
