@@ -411,6 +411,52 @@ p { margin: 0 0 1em; }
     will-change: auto;
   }
 }
+  /* =========================================================
+   ROUNDED / PILL SHAPE OVERRIDES (shape only, no colour changes)
+   ========================================================= */
+
+/* Pill shape: buttons, single-line fields, dropdown, menu button */
+.btn,
+.field input,
+.field select,
+.menu-toggle {
+  border-radius: 999px;
+}
+.field input,
+.field select {
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+/* Soft rounded corners: tall boxes, cards, images */
+.field textarea,
+.product-card,
+.why-card,
+.cert-card,
+.stat-card,
+.gallery-tile,
+.intro-figure,
+.testimonial-slider {
+  border-radius: 24px;
+}
+.field textarea {
+  padding: 16px 22px;
+}
+.intro-figure figcaption {
+  border-radius: 14px;
+}
+
+/* Dropdown menu box (desktop/tablet only; mobile stays full width) */
+@media (min-width: 769px) {
+  .nav {
+    border-radius: 24px;
+  }
+}
+
+/* Product-wise quantities box on the Trade Progress page (inline style) */
+#page-trade div[style*="border-radius"] {
+  border-radius: 24px !important;
+}
 </style>
 </head>
 <body>
