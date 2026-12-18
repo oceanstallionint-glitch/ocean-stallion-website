@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Ocean Stallion International | Agricultural Exporter</title>
 <meta name="description" content="Ocean Stallion International, Ahmedabad, Gujarat, India: merchant exporter of yellow maize, white maize, wheat, pearl millet and groundnut." />
 <meta name="msvalidate.01" content="15A5FD0D397431598FBC9F6BEC66208A" />
@@ -457,6 +458,76 @@ p { margin: 0 0 1em; }
 #page-trade div[style*="border-radius"] {
   border-radius: 24px !important;
 }
+  /* =========================================================
+   ROUND POLISH v2 (shape only, no new colours)
+   ========================================================= */
+
+/* 1. Menu link hover: rounded highlight */
+.nav a:hover,
+.nav a:focus-visible {
+  border-radius: 14px;
+  border-bottom-color: transparent;
+}
+
+/* 2. Icons inside gold-outline circles */
+.contact-info-list svg {
+  width: 46px;
+  height: 46px;
+  padding: 11px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.footer-contact svg {
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.social-links svg {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border: 1px solid var(--gold-400);
+  border-radius: 50%;
+  transition: fill 0.3s, border-color 0.3s;
+}
+.social-links a:hover svg {
+  border-color: var(--white);
+}
+
+/* 3. Form focus ring (soft rounded gold glow) */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.25);
+}
+
+/* 4. Floating pill header (desktop/tablet only; mobile stays full width) */
+@media (min-width: 769px) {
+  .site-header {
+    top: 10px;
+    margin: 10px 16px 0;
+    border: 1px solid var(--line);
+    border-radius: 44px;
+    box-shadow: var(--shadow-sm);
+  }
+  .site-header .container {
+    padding-inline: 28px;
+  }
+}
+
+/* 5. Rounded hero bottom */
+.hero {
+  border-radius: 0 0 40px 40px;
+}
+
+/* 6. Rounded footer top */
+.site-footer {
+  border-radius: 40px 40px 0 0;
+}
 </style>
 </head>
 <body>
@@ -847,10 +918,10 @@ p { margin: 0 0 1em; }
       </ul>
       
       <div class="social-links" style="margin-top: 20px;">
-        <a href="https://www.instagram.com/oceanstallionint?xtok=MTNhdTcycGJmdWo0cw==" target="_blank" aria-label="Instagram">
+        <a href="https://www.instagram.com/oceanstallionint?xtok=MTNhdTcycGJmdWo0cw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.3.1 1.6.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4 1.3-.1 1.6-.1 4.9-.1zM12 4c-3.2 0-3.5 0-4.8.1-1 .1-1.5.2-1.8.3-.4.2-.7.4-.9.7-.3.3-.5.6-.7.9-.1.3-.2.8-.3 1.8C3.5 8.5 3.5 8.8 3.5 12s0 3.5.1 4.8c.1 1 .2 1.5.3 1.8.2.4.4.7.7.9.3.3.6.5.9.7.3.1.8.2 1.8.3 1.3.1 1.6.1 4.8.1s3.5 0 4.8-.1c1-.1 1.5-.2 1.8-.3.4-.2.7-.4.9-.7.3-.3.5-.6.7-.9.1-.3.2-.8.3-1.8.1-1.3.1-1.6.1-4.8s0-3.5-.1-4.8c-.1-1-.2-1.5-.3-1.8-.2-.4-.4-.7-.7-.9-.3-.3-.6-.5-.9-.7-.3-.1-.8-.2-1.8-.3C15.5 4 15.2 4 12 4zm0 2.8c-2.9 0-5.2 2.3-5.2 5.2S9.1 17.2 12 17.2s5.2-2.3 5.2-5.2-2.3-5.2-5.2-5.2zm0 8.6c-1.9 0-3.4-1.5-3.4-3.4S10.1 8.6 12 8.6s3.4 1.5 3.4 3.4-1.5 3.4-3.4 3.4zm5.4-9.8c-.7 0-1.2.6-1.2 1.2s.6 1.2 1.2 1.2 1.2-.6 1.2-1.2-.6-1.2-1.2-1.2z"/></svg>
         </a>
-        <a href="https://www.linkedin.com/in/ocean-stallion-international-a50888446" target="_blank" aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/ocean-stallion-international-a50888446" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3.1-1.9-3.1-1.9 0-2.2 1.5-2.2 3v5.7H9.2V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.3-1.9 3.6 0 4.2 2.3 4.2 5.4v6.3zM5.1 7.4c-1.2 0-2.1-.9-2.1-2.1s.9-2.1 2.1-2.1 2.1.9 2.1 2.1-.9 2.1-2.1 2.1zM7 20.4H3.2V9H7v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.8v20.4c0 1 .8 1.8 1.8 1.8h20.4c1 0 1.8-.8 1.8-1.8V1.8c0-1-.8-1.8-1.8-1.8z"/></svg>
         </a>
         <a href="https://wa.me/919925714453" target="_blank" rel="noopener" aria-label="WhatsApp">
