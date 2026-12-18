@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
+<script src="https://web3forms.com/client/script.js" async defer></script>
 <title>Ocean Stallion International | Agricultural Exporter</title>
 <meta name="description" content="Ocean Stallion International, Ahmedabad, Gujarat, India: merchant exporter of yellow maize, white maize, wheat, pearl millet and groundnut." />
 <meta name="msvalidate.01" content="15A5FD0D397431598FBC9F6BEC66208A" />
@@ -854,6 +855,7 @@ p { margin: 0 0 1em; }
               </select>
             </div>
             <div class="field full"><label>Message / Requirement</label><textarea name="message" rows="4" placeholder="Quantity, packaging, target port..." required></textarea></div>
+            <div class="h-captcha full" data-captcha="true" data-theme="dark"></div>
             <button type="submit" class="btn btn-primary full" id="submitBtn">Send Inquiry</button>
             <div id="formStatus" style="grid-column: 1 / -1; text-align: center; display: none; margin-top: 10px;"></div>
             <p class="full" style="font-size: 0.74rem; color: rgba(255,255,255,0.55); text-align: center; margin: 0;">Your details are used only to respond to your inquiry.</p>
@@ -996,7 +998,8 @@ document.getElementById('inquiryForm').addEventListener('submit', function(e) {
     subject: "New Inquiry - " + fd.get('product') + " (" + fd.get('country') + ")",
     from_name: "Ocean Stallion Website",
     name: fd.get('name'), email: fd.get('email'), country: fd.get('country'),
-    product: fd.get('product'), message: fd.get('message')
+    product: fd.get('product'), message: fd.get('message'),
+    'h-captcha-response': fd.get('h-captcha-response')
   };
   const mailto = 'mailto:' + FORM_EMAIL
     + '?subject=' + encodeURIComponent('Inquiry: ' + d.product + ' - ' + d.country)
