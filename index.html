@@ -541,6 +541,28 @@ p { margin: 0 0 1em; }
   background-size: 14px;
   cursor: pointer;
 }
+  /* Product dropdown arrow: flips when open (animated) */
+.field { position: relative; }
+.field select {
+  background-image: none;
+}
+.field:has(select)::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  width: 14px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.field.select-open::after {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .field:has(select)::after { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -1142,6 +1164,18 @@ document.getElementById('inquiryForm').addEventListener('submit', function(e) {
     });
   });
 })();
+</script>
+  <script>
+/* Product dropdown arrow flip */
+document.querySelectorAll('.field select').forEach(function (s) {
+  var f = s.parentElement;
+  s.addEventListener('mousedown', function () { f.classList.toggle('select-open'); });
+  s.addEventListener('change', function () { f.classList.remove('select-open'); });
+  s.addEventListener('blur', function () { f.classList.remove('select-open'); });
+  s.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { f.classList.remove('select-open'); }
+  });
+});
 </script>
 </body>
 </html>
