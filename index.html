@@ -563,6 +563,44 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) {
   .field:has(select)::after { transition: none; }
 }
+  /* Product chips (multi-select, pill shaped, existing colours only) */
+.product-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.field label.chip {
+  position: relative;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--white);
+}
+.field .chip input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.chip span {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.06);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.chip:hover span { border-color: var(--gold-400); }
+.chip input:checked + span {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+  color: var(--navy-900);
+}
+.chip input:focus-visible + span {
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.25);
+}
 </style>
 </head>
 <body>
@@ -877,17 +915,17 @@ p { margin: 0 0 1em; }
             <div class="field"><label>Full Name</label><input type="text" name="name" placeholder="Your name" required></div>
             <div class="field"><label>Business Email</label><input type="email" name="email" placeholder="you@company.com" required></div>
             <div class="field"><label>Country</label><input type="text" name="country" placeholder="Destination country" required></div>
-            <div class="field"><label>Product</label>
-              <select name="product" required>
-                <option value="">Select...</option>
-                <option>Yellow Maize</option>
-                <option>White Maize</option>
-                <option>Wheat</option>
-                <option>Bajra</option>
-                <option>Groundnut</option>
-                <option>Other Grains</option>
-              </select>
-            </div>
+           <div class="field full">
+  <label id="productLabel">Products (select one or more)</label>
+  <div class="product-chips" role="group" aria-labelledby="productLabel">
+    <label class="chip"><input type="checkbox" name="product" value="Yellow Maize"><span>Yellow Maize</span></label>
+    <label class="chip"><input type="checkbox" name="product" value="White Maize"><span>White Maize</span></label>
+    <label class="chip"><input type="checkbox" name="product" value="Wheat"><span>Wheat</span></label>
+    <label class="chip"><input type="checkbox" name="product" value="Bajra"><span>Bajra</span></label>
+    <label class="chip"><input type="checkbox" name="product" value="Groundnut"><span>Groundnut</span></label>
+    <label class="chip"><input type="checkbox" name="product" value="Other Grains"><span>Other Grains</span></label>
+  </div>
+</div>
             <div class="field full"><label>Message / Requirement</label><textarea name="message" rows="4" placeholder="Quantity, packaging, target port..." required></textarea></div>
             <div class="h-captcha full" data-captcha="true" data-theme="dark"></div>
             <button type="submit" class="btn btn-primary full" id="submitBtn">Send Inquiry</button>
@@ -1033,14 +1071,21 @@ document.getElementById('inquiryForm').addEventListener('submit', function(e) {
   return;
 }
 
+  const products = fd.getAll('product').join(', ');
+if (!products) {
+  status.style.display = 'block';
+  status.style.color = '#f87171';
+  status.textContent = 'Please select at least one product.';
+  return;
+}
   const d = {
-    access_key: "686f87c6-65af-4fff-ab5b-ab6794748047",
-    subject: "New Inquiry - " + fd.get('product') + " (" + fd.get('country') + ")",
-    from_name: "Ocean Stallion Website",
-    name: fd.get('name'), email: fd.get('email'), country: fd.get('country'),
-    product: fd.get('product'), message: fd.get('message'),
-    'h-captcha-response': fd.get('h-captcha-response')
-  };
+  access_key: "686f87c6-65af-4fff-ab5b-ab6794748047",
+  subject: "New Inquiry - " + products + " (" + fd.get('country') + ")",
+  from_name: "Ocean Stallion Website",
+  name: fd.get('name'), email: fd.get('email'), country: fd.get('country'),
+  product: products, message: fd.get('message'),
+  'h-captcha-response': fd.get('h-captcha-response')
+};
   const mailto = 'mailto:' + FORM_EMAIL
     + '?subject=' + encodeURIComponent('Inquiry: ' + d.product + ' - ' + d.country)
     + '&body=' + encodeURIComponent(
